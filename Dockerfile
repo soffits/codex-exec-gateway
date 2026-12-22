@@ -1,4 +1,4 @@
-FROM node:24-slim
+FROM node:25-slim
 LABEL org.opencontainers.image.source=https://github.com/soffits/codex-exec-gateway
 RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap ca-certificates git && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

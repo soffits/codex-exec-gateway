@@ -1,0 +1,23 @@
+services:
+  codex-exec-gateway:
+    image: ghcr.io/soffits/codex-exec-gateway:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      GATEWAY_KEY: ${GATEWAY_KEY:?Set a long random key}
+    volumes:
+      - data:/data
+    ports:
+      - 127.0.0.1:8080:8080
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined
+
+volumes:
+  data:

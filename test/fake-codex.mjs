@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stands in for the Codex CLI. The last line of the prompt says what to do.
+/** Stands in for the Codex CLI: the last line of the prompt says what to do. */
 import fs from "node:fs"
 import path from "node:path"
 import { randomUUID } from "node:crypto"

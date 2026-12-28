@@ -143,7 +143,7 @@ test("a client that goes away stops Codex and its thread is deleted", async () =
   gone.abort()
   await asking
   await until(async () => (await gw.calls()).find((call) => call.deleted))
-  assert.deepEqual(await fs.readdir(path.join(gw.dir, "workspaces")), [])
+  await until(async () => (await fs.readdir(path.join(gw.dir, "workspaces"))).length === 0)
   assert.ok(!(await fs.readdir(path.join(gw.dir, "codex"))).some((name) => name.startsWith("run-")))
 })
 

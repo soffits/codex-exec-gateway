@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "@openai/codex": "^0.179.0",
+    "@openai/codex": "^0.180.0",
     "smol-toml": "^1.4.0"
   },
   "devDependencies": {
